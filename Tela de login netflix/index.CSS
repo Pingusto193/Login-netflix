@@ -1,0 +1,195 @@
+:root {
+    --netflix-red: #e50914;
+    --netflix-red-hover: #f6121d;
+    --surface: rgba(0, 0, 0, 0.78);
+    --surface-border: rgba(255, 255, 255, 0.08);
+    --text-main: #ffffff;
+    --text-soft: #b3b3b3;
+    --field-bg: rgba(22, 22, 22, 0.78);
+    --field-border: rgba(255, 255, 255, 0.24);
+    --page-bg: #000000;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-main);
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.82)),
+        radial-gradient(circle at top, rgba(229, 9, 20, 0.32), transparent 34%),
+        linear-gradient(120deg, rgba(55, 0, 0, 0.35), transparent 38%),
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.04) 0 2px,
+            transparent 2px 140px
+        ),
+        linear-gradient(135deg, rgba(35, 35, 35, 0.92), rgba(8, 8, 8, 0.98));
+    background-color: var(--page-bg);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+.Criado-por{
+    margin: 0;
+    color: var(--text-soft);
+    font-size: clamp(1.5rem, 2vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.page-shell {
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.brand-bar {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand-logo {
+    margin: 0;
+    color: var(--netflix-red);
+    font-size: clamp(3rem, 5vw, 3rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+}
+
+.hero {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 88px);
+}
+
+.login-card {
+    width: min(100%, 420px);
+    padding: 3rem;
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+}
+
+.login-card h2 {
+    margin: 0 0 1.75rem;
+    font-size: 2rem;
+}
+
+.login-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.45rem;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+}
+
+.field input {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--field-border);
+    border-radius: 6px;
+    outline: none;
+    color: var(--text-main);
+    background: var(--field-bg);
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field input::placeholder {
+    color: #8c8c8c;
+}
+
+.field input:focus {
+    border-color: #ffffff;
+    background: rgba(35, 35, 35, 0.92);
+}
+
+.primary-button {
+    margin-top: 0.5rem;
+    padding: 0.95rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: var(--netflix-red);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.primary-button:hover {
+    background: var(--netflix-red-hover);
+    transform: translateY(-1px);
+}
+
+.helper-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    color: var(--text-soft);
+    font-size: 0.9rem;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.remember-me input {
+    accent-color: var(--netflix-red);
+}
+
+.help-link,
+.signup-copy a,
+.captcha-copy a {
+    color: var(--text-main);
+}
+
+.help-link:hover,
+.signup-copy a:hover,
+.captcha-copy a:hover {
+    text-decoration: underline;
+}
+
+.signup-copy,
+.captcha-copy {
+    margin: 1.4rem 0 0;
+    line-height: 1.5;
+    color: var(--text-soft);
+}
+
+.signup-copy {
+    font-size: 1rem;
+}
+
+.captcha-copy {
+    font-size: 0.82rem;
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        padding: 1rem;
+    }
+
+    .login-card {
+        padding: 2rem 1.25rem;
+        border-radius: 16px;
+    }
+
+    .helper-row {
+        flex-direction: column;
+    }
+}
